@@ -33,24 +33,24 @@
     },
     {
       "action": "waitForElement",
-      "selector": "table tbody tr:has(a[href*='invoice'])",
-      "iframe": "billing"
+      "selector": "table tbody tr:has(a[href*='/invoice/'])",
+      "iframe": "_developer/billing"
     },
     {
       "action": "extractAll",
-      "selector": "table tbody tr",
+      "selector": "table tbody tr:has(a[href*='/invoice/'])",
       "variable": "invoice",
-      "iframe": "billing",
+      "iframe": "_developer/billing",
       "fields": {
         "id": {
-          "selector": "td:nth-child(6) a[href*='invoice']",
+          "selector": "td:nth-child(6) a[href*='/invoice/']",
           "attribute": "href",
           "transform": "(url) => url?.match(/\\/invoice\\/([^/?]+)/)?.[1]"
         },
         "date": "td:nth-child(5)",
         "total": "td:nth-child(3)",
         "url": {
-          "selector": "td:nth-child(6) a[href*='invoice']",
+          "selector": "td:nth-child(6) a[href*='/invoice/']",
           "attribute": "href"
         }
       },
@@ -60,34 +60,9 @@
       },
       "forEach": [
         {
-          "action": "extractAll",
-          "variable": "invoice",
-          "pagination": {
-            "behavior": "paginateThenProcess",
-            "selector": ".ant-pagination-next:not(.ant-pagination-disabled)"
-          },
-          "forEach": [
-            {
-              "document": "{{invoice}}",
-              "action": "downloadPdf",
-              "url": "{{invoice.url}}"
-            }
-          ],
-          "selector": "table tbody tr:has(a[href*='invoice'])",
-          "fields": {
-            "id": {
-              "selector": "td:nth-child(6) a[href*='invoice']",
-              "attribute": "href",
-              "transform": "(url) => url?.match(/\\/invoice\\/([^/?]+)/)?.[1]"
-            },
-            "date": "td:nth-child(5)",
-            "total": "td:nth-child(3)",
-            "url": {
-              "selector": "td:nth-child(6) a[href*='invoice']",
-              "attribute": "href"
-            }
-          },
-          "iframe": "_developer/billing"
+          "action": "downloadPdf",
+          "document": "{{invoice}}",
+          "url": "{{invoice.url}}"
         }
       ]
     }
