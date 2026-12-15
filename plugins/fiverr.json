@@ -17,7 +17,7 @@
     },
     {
       "action": "runJs",
-      "script": "!!document.querySelector(\"a[href^='/logout']\") &&\n  !document.querySelector(\"iframe[title='Human verification challenge']\")"
+      "script": "!!document.querySelector(\"a[href^='/logout']\") && !location.pathname.startsWith('/mfa') && !document.querySelector(\"iframe[title='Human verification challenge']\")"
     }
   ],
   "startAuth": [
