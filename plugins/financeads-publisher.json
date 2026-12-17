@@ -66,13 +66,37 @@
       },
       "forEach": [
         {
-          "action": "downloadPdf",
-          "url": "{{invoice.url}}",
-          "document": {
-            "type": "outgoing_invoice",
-            "id": "{{invoice.id}}",
-            "date": "{{invoice.date}}",
-            "total": "{{invoice.total}}"
+          "action": "extractAll",
+          "variable": "invoice",
+          "forEach": [
+            {
+              "document": {
+                "id": "{{invoice.id}}",
+                "date": "{{invoice.date}}",
+                "type": "outgoing_invoice",
+                "total": "{{invoice.total}}"
+              },
+              "action": "downloadPdf",
+              "url": "{{invoice.url}}"
+            }
+          ],
+          "selector": "table.card-table tbody tr",
+          "fields": {
+            "id": {
+              "selector": "a",
+              "attribute": "href",
+              "transform": "(v) => v.split('/')[7]"
+            },
+            "date": {
+              "selector": "td:nth-child(1)"
+            },
+            "total": {
+              "selector": "td:nth-child(4)"
+            },
+            "url": {
+              "selector": "a",
+              "attribute": "href"
+            }
           }
         }
       ]
