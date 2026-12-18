@@ -50,13 +50,28 @@
       },
       "forEach": [
         {
-          "action": "downloadPdf",
-          "url": "{{invoice.url}}",
-          "document": {
-            "type": "invoice",
-            "id": "{{invoice.id}}",
-            "date": "{{invoice.date}}"
-          }
+          "action": "extractAll",
+          "variable": "invoice",
+          "selector": "#tab-nac details",
+          "fields": {
+            "id": "summary",
+            "date": "summary",
+            "url": {
+              "selector": "div > div > p:nth-child(1) > a",
+              "attribute": "href"
+            }
+          },
+          "forEach": [
+            {
+              "document": {
+                "id": "{{invoice.id}}",
+                "date": "{{invoice.date}}",
+                "type": "invoice"
+              },
+              "action": "downloadPdf",
+              "url": "{{invoice.url}}"
+            }
+          ]
         }
       ]
     }
